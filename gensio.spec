@@ -36,7 +36,9 @@ and glib bindings are not built.
 %prep -a
 # pkg-config can miss. The fallback then links the 32-bit libssl
 # directory on x86_64, so point it at the arch library directory.
-sed -i 's|-L$ssldir/lib|-L$ssldir/%{_lib}|' configure m4/ax_check_openssl.m4
+# Leave the m4 file alone: touching it makes make run aclocal-1.16,
+# and that version is not installed.
+sed -i 's|-L$ssldir/lib|-L$ssldir/%{_lib}|' configure
 
 %package devel
 Summary:	Development files for %{name}
